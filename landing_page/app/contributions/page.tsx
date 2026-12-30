@@ -247,24 +247,24 @@ export default function ContributionsPage() {
   return (
     <div>
       <div
-        className="h-3 mx-auto max-w-[840px] border-x border-[var(--edge)]"
+        className="h-1.5 mx-auto max-w-[840px] border-x border-[var(--edge)]"
         aria-hidden="true"
       />
 
       <RailSection className="relative screen-line-before px-4 sm:px-5 pt-6 pb-7 sm:pt-6 sm:pb-7">
         <RailCrosshairs position="top" />
-        <h1 className="font-pixel text-[19px] sm:text-[26px] leading-tight text-[var(--ink)] inline-flex flex-wrap items-baseline gap-x-2">
+        <h1 className="font-pixel text-[20px] sm:text-[26px] leading-tight text-[var(--ink)] inline-flex flex-wrap items-baseline gap-x-2">
           <span>Open Source</span>
           <span className="font-redaction italic font-normal text-[var(--accent)]">
             Contributions
           </span>
         </h1>
-        <p className="mt-1 sm:mt-1.5 text-[12.5px] sm:text-[14px] leading-[18.5px] sm:leading-[21px] text-[var(--muted)]">
+        <p className="mt-1 sm:mt-1.5 text-[13px] sm:text-[14px] leading-[19.5px] sm:leading-[21px] text-[var(--muted)]">
           Upstream pull requests and merge requests across KDE, GNOME Maps, BullMQ, Creative Commons, and omegaUp.
         </p>
 
         {/* Inline Platform Links matching Home / About */}
-        <div className="mt-3 sm:mt-3.5 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1.5">
+        <div className="mt-3 sm:mt-3.5 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5">
           {activityLinks.map((item) => (
             <a
               key={item.label}
@@ -272,7 +272,7 @@ export default function ContributionsPage() {
               target="_blank"
               rel="noreferrer"
               onClick={() => playClick()}
-              className="hit group inline-flex items-center gap-1.5 text-[12px] sm:text-[13.5px] font-medium text-[var(--body)] hover:text-[var(--accent)] active:scale-[0.97] transition-all duration-200"
+              className="hit group inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] font-medium text-[var(--body)] hover:text-[var(--accent)] active:scale-[0.97] transition-all duration-200"
             >
               <span className="transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
                 {item.icon}
@@ -289,7 +289,7 @@ export default function ContributionsPage() {
       {/* GitHub Contribution Heatmap */}
       <RailSection className="px-4 sm:px-5 py-6">
         <div className="flex items-baseline justify-between gap-3 mb-3">
-          <h2 className="text-[13.5px] sm:text-[15.5px] font-semibold text-[var(--heading)]">
+          <h2 className="text-[14.5px] sm:text-[15.5px] font-semibold text-[var(--heading)]">
             GitHub Activity
           </h2>
           <a
@@ -297,7 +297,7 @@ export default function ContributionsPage() {
             target="_blank"
             rel="noreferrer"
             onClick={() => playClick()}
-            className="text-[11.5px] sm:text-[12px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
+            className="text-[12px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
           >
             @{PROFILE.githubUsername}
           </a>
@@ -328,7 +328,7 @@ export default function ContributionsPage() {
       {/* Filter Bar + PR List */}
       <RailSection className="px-4 sm:px-5 py-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[var(--edge)]">
-          <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
+          <div className="flex flex-wrap items-center gap-4 sm:gap-5">
             {FILTERS.map((tab) => {
               const active = filter === tab;
               return (
@@ -339,7 +339,7 @@ export default function ContributionsPage() {
                     playClick();
                     setFilter(tab);
                   }}
-                  className={`relative pb-1.5 text-[12px] sm:text-[13.5px] font-medium transition-colors duration-200 cursor-pointer ${
+                  className={`relative pb-1.5 text-[12.5px] sm:text-[13.5px] font-medium transition-colors duration-200 cursor-pointer ${
                     active
                       ? "text-[var(--heading)]"
                       : "text-[var(--muted)] hover:text-[var(--heading)]"
@@ -362,7 +362,7 @@ export default function ContributionsPage() {
             })}
           </div>
 
-          <span className="text-[11px] sm:text-[12px] text-[var(--subtle)]">
+          <span className="text-[11.5px] sm:text-[12px] text-[var(--subtle)]">
             {visible.length} entries
           </span>
         </div>
@@ -386,22 +386,22 @@ export default function ContributionsPage() {
                   className="group grid grid-cols-1 sm:grid-cols-[112px_1fr_auto] items-baseline gap-1.5 sm:gap-4 py-3 sm:py-3.5 hover:bg-[var(--card)] -mx-2 px-2 rounded-lg transition-colors duration-200"
                 >
                   <div className="flex items-center gap-1.5 sm:flex-col sm:items-start sm:gap-0.5">
-                    <span className="text-[11.5px] sm:text-[13px] text-[var(--muted)]">
+                    <span className="text-[12px] sm:text-[13px] text-[var(--muted)]">
                       {pr.date}
                     </span>
                     <span
                       aria-hidden="true"
-                      className="sm:hidden text-[11px] text-[var(--subtle)]"
+                      className="sm:hidden text-[11.5px] text-[var(--subtle)]"
                     >
                       ·
                     </span>
-                    <span className="text-[11px] sm:text-[11.5px] text-[var(--subtle)]">
+                    <span className="text-[11.5px] text-[var(--subtle)]">
                       {pr.platform}
                     </span>
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[12.5px] sm:text-[14px] font-medium leading-[18.5px] sm:leading-[20.5px] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
+                    <p className="text-[13px] sm:text-[14px] font-medium leading-[19.5px] sm:leading-[20.5px] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                       {pr.title}
                     </p>
                     <span className="hidden sm:inline-block text-[11.5px] text-[var(--subtle)] mt-0.5">
@@ -410,12 +410,12 @@ export default function ContributionsPage() {
                   </div>
 
                   <div className="flex items-center justify-between sm:justify-end gap-3 pt-0.5 sm:pt-0 min-w-0">
-                    <span className="sm:hidden text-[11px] text-[var(--subtle)] truncate">
+                    <span className="sm:hidden text-[11.5px] text-[var(--subtle)] truncate">
                       {pr.repo} {pr.ref}
                     </span>
                     <div className="flex items-center gap-2 shrink-0">
                       <span
-                        className={`inline-flex items-center gap-1 text-[11px] sm:text-[11.5px] font-medium px-2 py-0.5 rounded-full ${statusPillClass(
+                        className={`inline-flex items-center gap-1 text-[11.5px] font-medium px-2 py-0.5 rounded-full ${statusPillClass(
                           pr
                         )}`}
                       >

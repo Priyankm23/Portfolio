@@ -8,6 +8,7 @@ import "@fontsource/redaction-50/400-italic.css";
 import "@fontsource/redaction-50/700-italic.css";
 import { ThemeProvider } from "@/components/theme-provider";
 import { SoundProvider } from "@/components/sound-provider";
+import { BackgroundBustLayer, BgArtProvider } from "@/components/bg-art-provider";
 import { LenisProvider } from "@/components/lenis-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SiteFooter } from "@/components/site-footer";
@@ -66,45 +67,24 @@ export default function RootLayout({
           disableTransitionOnChange
         >
           <SoundProvider>
-            <LenisProvider>
-              {/* Full-viewport aspect framing (keeps bust naturally on the right as in wide view) masked cleanly by solid outer margin wings */}
-              <div
-                aria-hidden="true"
-                className="fixed inset-0 z-0 pointer-events-none select-none overflow-hidden"
-              >
-                <img
-                  src="/bg-bust.jpg"
-                  alt=""
-                  className="w-full h-full object-cover object-[67%_15%] sm:object-right-top transition-all duration-300"
-                  style={{
-                    opacity: "var(--bg-art-opacity)",
-                    filter: "var(--bg-art-filter)",
-                  }}
-                />
-                <div
-                  className="absolute inset-0"
-                  style={{ background: "var(--bg-art-overlay)" }}
-                />
-                {/* Solid theme wings cover margins outside the centered 840px rails */}
-                <div className="absolute inset-0 grid grid-cols-[minmax(8px,1fr)_minmax(0,840px)_minmax(8px,1fr)] sm:grid-cols-[minmax(16px,1fr)_minmax(0,840px)_minmax(16px,1fr)]">
-                  <div className="bg-[var(--bg)]" />
-                  <div />
-                  <div className="bg-[var(--bg)]" />
-                </div>
-              </div>
+            <BgArtProvider>
+              <LenisProvider>
+                {/* Locked to 100lvh on GPU layer so mobile address-bar show/hide never resizes or shifts the background */}
+                <BackgroundBustLayer />
 
-              <div className="relative z-10 max-w-screen overflow-x-clip px-2 sm:px-4 flex-1 flex flex-col">
-                <SiteHeader />
-                <main className="flex-1 w-full flex flex-col">
-                  {children}
-                  <div
-                    aria-hidden="true"
-                    className="flex-1 w-full mx-auto max-w-[840px] border-x border-[var(--edge)]"
-                  />
-                </main>
-                <SiteFooter />
-              </div>
-            </LenisProvider>
+                <div className="relative z-10 max-w-screen overflow-x-clip px-2 sm:px-4 flex-1 flex flex-col">
+                  <SiteHeader />
+                  <main className="flex-1 w-full flex flex-col">
+                    {children}
+                    <div
+                      aria-hidden="true"
+                      className="flex-1 w-full mx-auto max-w-[840px] border-x border-[var(--edge)]"
+                    />
+                  </main>
+                  <SiteFooter />
+                </div>
+              </LenisProvider>
+            </BgArtProvider>
           </SoundProvider>
         </ThemeProvider>
         {process.env.VERCEL === "1" && <Analytics />}

@@ -63,7 +63,7 @@ export function ExperienceDetailView({
   return (
     <div>
       <div
-        className="h-3 mx-auto max-w-[840px] border-x border-[var(--edge)]"
+        className="h-1.5 mx-auto max-w-[840px] border-x border-[var(--edge)]"
         aria-hidden="true"
       />
 
@@ -72,13 +72,13 @@ export function ExperienceDetailView({
         <Link
           href="/#experience"
           onClick={() => playClick()}
-          className="hit inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+          className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to experience
         </Link>
 
-        <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[11.5px] sm:text-[12.5px] text-[var(--muted)]">
+        <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] text-[var(--muted)]">
           <span className="px-2 sm:px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--body)] font-medium">
             {exp.domain}
           </span>
@@ -103,16 +103,16 @@ export function ExperienceDetailView({
             )}
           </div>
           <div className="min-w-0">
-            <h1 className="font-pixel text-[18px] sm:text-[26px] leading-tight text-[var(--heading)]">
+            <h1 className="font-pixel text-[19.5px] sm:text-[26px] leading-tight text-[var(--heading)]">
               {exp.role}
             </h1>
-            <p className="mt-0.5 text-[12.5px] sm:text-[14px] font-medium text-[var(--accent)]">
+            <p className="mt-0.5 text-[13.5px] sm:text-[14px] font-medium text-[var(--accent)]">
               {exp.company}
             </p>
           </div>
         </div>
 
-        <p className="mt-3.5 sm:mt-4 text-[12.5px] sm:text-[14.5px] leading-[19.5px] sm:leading-[22.5px] text-[var(--muted)]">
+        <p className="mt-3.5 sm:mt-4 text-[13px] sm:text-[14.5px] leading-[20px] sm:leading-[22.5px] text-[var(--muted)]">
           {exp.companyOverview}
         </p>
 
@@ -125,7 +125,7 @@ export function ExperienceDetailView({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playClick()}
-                className="inline-flex items-center gap-1.5 h-7 sm:h-8 px-2.5 sm:px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
+                className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12.5px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
               >
                 {btn.icon}
                 <span>{btn.label}</span>
@@ -141,15 +141,15 @@ export function ExperienceDetailView({
         {/* Highlights with clean grey bullets */}
         <RevealSection>
           <section>
-            <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+            <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
               Highlights
             </h2>
-            <ul className="mt-2.5 sm:mt-3.5 space-y-2.5 sm:space-y-3 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21.5px] text-[var(--muted)]">
+            <ul className="mt-2.5 sm:mt-3.5 space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[21.5px] text-[var(--muted)]">
               {exp.highlights.map((bullet) => (
                 <li key={bullet} className="flex items-start gap-2.5 sm:gap-3">
                   <span
                     aria-hidden="true"
-                    className="w-1 h-1 min-w-[4px] min-h-[4px] rounded-full bg-[var(--subtle)] mt-[7.5px] sm:mt-[9px] shrink-0"
+                    className="w-1 h-1 min-w-[4px] min-h-[4px] rounded-full bg-[var(--subtle)] mt-[8px] sm:mt-[9px] shrink-0"
                   />
                   <span>{bullet}</span>
                 </li>
@@ -162,10 +162,10 @@ export function ExperienceDetailView({
         {exp.stack.length > 0 && (
           <RevealSection>
             <section className="pt-5 sm:pt-6 border-t border-[var(--edge)]">
-              <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+              <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
                 Tech stack
               </h2>
-              <p className="mt-2 sm:mt-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[22px] text-[var(--muted)]">
+              <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
                 {exp.stack.join(" / ")}
               </p>
             </section>
@@ -179,7 +179,7 @@ export function ExperienceDetailView({
           <Link
             href="/#experience"
             onClick={() => playClick()}
-            className="hit inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+            className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             All experience
@@ -188,7 +188,7 @@ export function ExperienceDetailView({
           <Link
             href={`/experience/${nextExp.id}`}
             onClick={() => playClick()}
-            className="hit inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+            className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
           >
             <span>Next: {nextExp.company}</span>
             <ArrowRight className="w-3.5 h-3.5" />

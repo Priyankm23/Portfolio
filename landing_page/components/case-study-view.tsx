@@ -22,7 +22,7 @@ export function CaseStudyView({
   return (
     <div>
       <div
-        className="h-3 mx-auto max-w-[840px] border-x border-[var(--edge)]"
+        className="h-1.5 mx-auto max-w-[840px] border-x border-[var(--edge)]"
         aria-hidden="true"
       />
 
@@ -31,14 +31,14 @@ export function CaseStudyView({
         <Link
           href="/projects"
           onClick={() => playClick()}
-          className="hit inline-flex items-center gap-1.5 text-[12px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+          className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
           Back to projects
         </Link>
 
         {/* Meta pill & date */}
-        <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[11.5px] sm:text-[12.5px] text-[var(--muted)]">
+        <div className="mt-4 sm:mt-5 flex flex-wrap items-center gap-2 text-[12px] sm:text-[12.5px] text-[var(--muted)]">
           <span className="px-2 sm:px-2.5 py-0.5 rounded-full border border-[var(--border)] bg-[var(--card)] text-[var(--body)] font-medium">
             {project.domain}
           </span>
@@ -47,10 +47,10 @@ export function CaseStudyView({
         </div>
 
         {/* Title & tagline */}
-        <h1 className="mt-2 sm:mt-2.5 font-pixel text-[19px] sm:text-[28px] leading-tight text-[var(--heading)]">
+        <h1 className="mt-2 sm:mt-2.5 font-pixel text-[21px] sm:text-[28px] leading-tight text-[var(--heading)]">
           {project.title}
         </h1>
-        <p className="mt-1.5 text-[12.5px] sm:text-[14.5px] leading-[19px] sm:leading-[22px] text-[var(--muted)]">
+        <p className="mt-1.5 text-[13px] sm:text-[14.5px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
           {project.tagline}
         </p>
 
@@ -72,7 +72,7 @@ export function CaseStudyView({
             target="_blank"
             rel="noreferrer"
             onClick={() => playClick()}
-            className="inline-flex items-center gap-1.5 h-7 sm:h-8 px-2.5 sm:px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12.5px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
           >
             <Globe className="w-3.5 h-3.5 text-[var(--muted)]" />
             <span>Website</span>
@@ -82,7 +82,7 @@ export function CaseStudyView({
             target="_blank"
             rel="noreferrer"
             onClick={() => playClick()}
-            className="inline-flex items-center gap-1.5 h-7 sm:h-8 px-2.5 sm:px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
+            className="inline-flex items-center gap-1.5 h-8 px-3 rounded-lg border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[12.5px] sm:text-[13px] font-medium text-[var(--body)] hover:text-[var(--heading)] transition-colors"
           >
             <Github className="w-3.5 h-3.5 text-[var(--muted)]" />
             <span>GitHub</span>
@@ -92,10 +92,10 @@ export function CaseStudyView({
       <div className="mt-8 sm:mt-9 space-y-7 sm:space-y-8">
         {/* Overview */}
         <section>
-          <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+          <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
             Overview
           </h2>
-          <div className="mt-2 sm:mt-2.5 space-y-2.5 sm:space-y-3 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[22px] text-[var(--muted)]">
+          <div className="mt-2 sm:mt-2.5 space-y-2.5 sm:space-y-3 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
             {project.overviewParagraphs.map((para, idx) => (
               <p key={idx}>{para}</p>
             ))}
@@ -105,15 +105,15 @@ export function CaseStudyView({
         {/* Highlights */}
         <RevealSection>
           <section>
-            <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+            <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
               Highlights
             </h2>
-            <ul className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21.5px] text-[var(--muted)]">
+            <ul className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[21.5px] text-[var(--muted)]">
               {project.highlights.map((item) => (
                 <li key={item.title} className="flex items-start gap-2.5 sm:gap-3">
                   <span
                     aria-hidden="true"
-                    className="w-1 h-1 min-w-[4px] min-h-[4px] rounded-full bg-[var(--subtle)] mt-[7.5px] sm:mt-[9px] shrink-0"
+                    className="w-1 h-1 min-w-[4px] min-h-[4px] rounded-full bg-[var(--subtle)] mt-[8px] sm:mt-[9px] shrink-0"
                   />
                   <span>
                     <strong className="font-medium text-[var(--heading)]">
@@ -130,13 +130,13 @@ export function CaseStudyView({
         {/* How it works */}
         <RevealSection>
           <section>
-            <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+            <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
               How it works
             </h2>
-            <ol className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21.5px] text-[var(--muted)]">
+            <ol className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[21.5px] text-[var(--muted)]">
               {project.howItWorks.map((step, idx) => (
                 <li key={idx} className="flex items-baseline gap-2.5 sm:gap-3">
-                  <span className="w-4 shrink-0 text-[11.5px] sm:text-[12.5px] font-medium tabular-nums text-[var(--subtle)]">
+                  <span className="w-4 shrink-0 text-[12px] sm:text-[12.5px] font-medium tabular-nums text-[var(--subtle)]">
                     {idx + 1}
                   </span>
                   <span>{step}</span>
@@ -149,14 +149,14 @@ export function CaseStudyView({
         {/* Benchmarks */}
         <RevealSection>
           <section>
-            <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+            <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
               Benchmarks
             </h2>
-            <dl className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21.5px]">
+            <dl className="mt-2.5 sm:mt-3 space-y-2 sm:space-y-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[21.5px]">
               {project.metrics.map((metric) => (
                 <div
                   key={metric.label}
-                  className="grid grid-cols-[105px_1fr] sm:grid-cols-[140px_1fr] gap-2.5 sm:gap-4 items-baseline"
+                  className="grid grid-cols-[112px_1fr] sm:grid-cols-[140px_1fr] gap-2.5 sm:gap-4 items-baseline"
                 >
                   <dt className="font-medium tabular-nums text-[var(--heading)]">
                     {metric.value}
@@ -171,10 +171,10 @@ export function CaseStudyView({
         {/* Tech stack */}
         <RevealSection>
           <section>
-            <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
+            <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
               Tech stack
             </h2>
-            <p className="mt-2 sm:mt-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[22px] text-[var(--muted)]">
+            <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
               {project.tags.join(" / ")}
             </p>
           </section>
@@ -188,7 +188,7 @@ export function CaseStudyView({
           <Link
             href="/projects"
             onClick={() => playClick()}
-            className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
+            className="hit inline-flex items-center gap-1.5 text-[13px] sm:text-[13.5px] text-[var(--muted)] hover:text-[var(--accent)] transition-colors"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             All projects
@@ -197,7 +197,7 @@ export function CaseStudyView({
           <Link
             href={`/projects/${nextProject.slug}`}
             onClick={() => playClick()}
-            className="hit inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
+            className="hit inline-flex items-center gap-1.5 text-[13px] sm:text-[13.5px] font-medium text-[var(--ink)] hover:text-[var(--accent)] transition-colors"
           >
             <span>Next: {nextProject.title}</span>
             <ArrowRight className="w-3.5 h-3.5" />

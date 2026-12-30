@@ -28,7 +28,7 @@ export function ProjectGrid({
           className="group relative -mx-2 sm:-mx-2.5 px-2 sm:px-2.5 py-3 sm:py-3.5 rounded-xl hover:bg-[var(--card)] transition-colors duration-200"
         >
           <div className="flex flex-wrap items-baseline justify-between gap-x-3 sm:gap-x-4 gap-y-1">
-            <h2 className="text-[14px] sm:text-[16.5px] font-medium leading-snug text-[var(--heading)] group-hover:text-[var(--accent)] transition-colors">
+            <h2 className="text-[15px] sm:text-[16.5px] font-medium leading-snug text-[var(--heading)] group-hover:text-[var(--accent)] transition-colors">
               <Link
                 href={`/projects/${project.slug}`}
                 onClick={() => playClick()}
@@ -44,7 +44,7 @@ export function ProjectGrid({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playClick()}
-                className="hit inline-flex items-center gap-1 py-0.5 text-[11.5px] sm:text-[12.5px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
+                className="hit inline-flex items-center gap-1 py-0.5 text-[12px] sm:text-[12.5px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
               >
                 <span>Website</span>
                 <ArrowUpRight className="w-3 h-3 opacity-80" />
@@ -55,7 +55,7 @@ export function ProjectGrid({
                 target="_blank"
                 rel="noreferrer"
                 onClick={() => playClick()}
-                className="hit inline-flex items-center gap-1 py-0.5 text-[11.5px] sm:text-[12.5px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
+                className="hit inline-flex items-center gap-1 py-0.5 text-[12px] sm:text-[12.5px] text-[var(--subtle)] hover:text-[var(--accent)] transition-colors"
               >
                 <span>GitHub</span>
                 <ArrowUpRight className="w-3 h-3 opacity-80" />
@@ -63,7 +63,7 @@ export function ProjectGrid({
             </div>
           </div>
 
-          <p className="mt-1 sm:mt-1.5 text-[12.5px] sm:text-[14px] leading-[18.5px] sm:leading-[21px] text-[var(--muted)]">
+          <p className="mt-1 sm:mt-1.5 text-[13px] sm:text-[14px] leading-[19.5px] sm:leading-[21px] text-[var(--muted)]">
             {project.tagline}
           </p>
         </motion.article>

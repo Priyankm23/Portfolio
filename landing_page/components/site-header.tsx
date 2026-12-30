@@ -3,21 +3,30 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { Image as ImageIcon, ImageOff, Moon, Sun, Volume2, VolumeX } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { PROFILE } from "@/data/portfolio";
 import { useSound } from "@/components/sound-provider";
+import { useBgArt } from "@/components/bg-art-provider";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
   const { enabled: soundEnabled, toggleSound, playClick, playToggle } =
     useSound();
+  const { bgVisible, toggleBgVisible } = useBgArt();
   const [mounted, setMounted] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
     setMounted(true);
+    const onScroll = () => {
+      setScrolled(window.scrollY > 10);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
   const isAboutActive =
@@ -85,22 +94,27 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 -mx-2 sm:-mx-4 px-2 sm:px-4 pointer-events-none">
-      <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2.5 sm:px-5 pt-5 pb-2 sm:pt-5 sm:pb-2.5 flex items-center justify-between sm:justify-center gap-1">
-        {/* Feathered frosted glass scrim inside rails blending softly over artwork */}
+      <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:justify-center gap-1">
+        {/* Feathered frosted glass scrim inside rails; deepens blur while keeping true frosted translucency on scroll */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 top-0 -bottom-3 backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.8)_45%,transparent_100%)]"
+          className={`pointer-events-none absolute inset-x-0 top-0 transition-all duration-200 ${
+            scrolled
+              ? "bottom-0 backdrop-blur-[20px] backdrop-saturate-[180%] border-b border-[var(--border)]/70"
+              : "-bottom-3 backdrop-blur-md backdrop-saturate-150 [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.75)_45%,transparent_100%)]"
+          }`}
           style={{
-            background:
-              "linear-gradient(to bottom, var(--header-from) 0%, var(--header-mid) 52%, transparent 100%)",
+            background: scrolled
+              ? "linear-gradient(to bottom, var(--header-scrolled-from) 0%, var(--header-scrolled-mid) 100%)"
+              : "linear-gradient(to bottom, var(--header-from) 0%, var(--header-mid) 50%, transparent 100%)",
           }}
         />
         <nav
           aria-label="Primary navigation"
-          className="relative z-10 pointer-events-auto flex items-center gap-1 sm:gap-5"
+          className="relative z-10 pointer-events-auto flex items-center gap-0.5 sm:gap-5"
         >
           {navItems.map((item) => {
-            const cls = `relative px-1.5 sm:px-2.5 py-1 text-[11.5px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200 ${
+            const cls = `relative px-1.5 sm:px-2.5 py-1 text-[12px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200 ${
               item.active
                 ? "text-[var(--heading)]"
                 : "text-[var(--muted)] hover:text-[var(--heading)]"
@@ -146,7 +160,29 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="relative sm:absolute z-10 sm:right-6 pointer-events-auto flex items-center gap-1.5 shrink-0">
+        <div className="relative sm:absolute z-10 sm:right-6 pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
+          {/* Mobile-only background character toggle */}
+          <button
+            type="button"
+            onClick={() => {
+              const next = toggleBgVisible();
+              playToggle(next);
+            }}
+            aria-label={
+              bgVisible ? "Hide background art" : "Show background art"
+            }
+            title={
+              bgVisible ? "Hide background art" : "Show background art"
+            }
+            className="flex sm:hidden w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95"
+          >
+            {bgVisible ? (
+              <ImageIcon className="w-3.5 h-3.5" />
+            ) : (
+              <ImageOff className="w-3.5 h-3.5 opacity-60" />
+            )}
+          </button>
+
           <button
             type="button"
             onClick={toggleSound}

@@ -49,7 +49,7 @@ export function TechStackSection() {
               isLastOnMobile ? "col-span-2 sm:col-span-1" : ""
             }`}
           >
-            <h3 className="text-[10.5px] sm:text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--subtle)]">
+            <h3 className="text-[11px] sm:text-[11.5px] font-semibold uppercase tracking-[0.06em] text-[var(--subtle)]">
               {group.category}
             </h3>
 
@@ -63,7 +63,7 @@ export function TechStackSection() {
               {group.items.map((item) => (
                 <li
                   key={item.name}
-                  className="group flex items-center gap-2 text-[12.5px] sm:text-[14px] text-[var(--body)] hover:text-[var(--accent-ink)] transition-colors"
+                  className="group flex items-center gap-2 text-[13px] sm:text-[14px] text-[var(--body)] hover:text-[var(--accent-ink)] transition-colors"
                 >
                   <BrandMark slug={item.slug} />
                   <span>{item.name}</span>

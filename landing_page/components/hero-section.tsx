@@ -77,7 +77,7 @@ export function HeroSection() {
           </h1>
 
           {/* Animated Designation Cycler: Backend Developer / Open Source Contributor */}
-          <div className="mt-1 sm:mt-1.5 text-[12.5px] sm:text-[15px] leading-[1.4] relative h-[18px] sm:h-[21px] overflow-hidden">
+          <div className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15px] leading-[1.4] relative h-[20px] sm:h-[21px] overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={currentRole}
@@ -95,12 +95,12 @@ export function HeroSection() {
 
         <div className="col-span-2 sm:col-span-1 sm:col-start-2 min-w-0">
           {/* Concise overview */}
-          <p className="text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21px] text-[var(--muted)]">
+          <p className="text-[13px] sm:text-[14px] leading-[20px] sm:leading-[21px] text-[var(--muted)]">
             Engineering thoughtful software, turning complex problems into reliable products, and contributing to open-source tools people use every day.
           </p>
 
           {/* Inline Social Links */}
-          <div className="mt-3 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1.5">
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 sm:gap-x-5 gap-y-1.5">
             {heroLinks.map((item) => (
               <a
                 key={item.label}
@@ -108,7 +108,7 @@ export function HeroSection() {
                 target={item.href.startsWith("http") ? "_blank" : undefined}
                 rel={item.href.startsWith("http") ? "noreferrer" : undefined}
                 onClick={() => playClick()}
-                className="hit group inline-flex items-center gap-1.5 text-[12px] sm:text-[13.5px] font-medium text-[var(--body)] hover:text-[var(--accent)] active:scale-[0.97] transition-all duration-200"
+                className="hit group inline-flex items-center gap-1.5 text-[12.5px] sm:text-[13.5px] font-medium text-[var(--body)] hover:text-[var(--accent)] active:scale-[0.97] transition-all duration-200"
               >
                 <span className="transition-transform duration-200 group-hover:scale-110 group-hover:-rotate-6">
                   {item.icon}
