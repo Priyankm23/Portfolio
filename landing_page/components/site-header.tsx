@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
+import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { Image as ImageIcon, ImageOff, Moon, Sun, Volume2, VolumeX } from "lucide-react";
@@ -38,6 +39,31 @@ export function SiteHeader() {
   const isContribActive = pathname === "/contributions";
   const isDark = !mounted || resolvedTheme === "dark";
 
+  const handleThemeToggle = useCallback(() => {
+    const nextIsDark = !isDark;
+    const nextTheme = nextIsDark ? "dark" : "light";
+    playToggle(nextIsDark);
+
+    const prefersReducedMotion =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    const doc = document as Document & {
+      startViewTransition?: (callback: () => void) => unknown;
+    };
+
+    if (prefersReducedMotion || typeof doc.startViewTransition !== "function") {
+      setTheme(nextTheme);
+      return;
+    }
+
+    doc.startViewTransition(() => {
+      flushSync(() => {
+        setTheme(nextTheme);
+      });
+    });
+  }, [isDark, playToggle, setTheme]);
+
   // Global keyboard shortcuts: D (theme), S (sound)
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
@@ -53,16 +79,14 @@ export function SiteHeader() {
       }
       const key = e.key.toLowerCase();
       if (key === "d") {
-        const nextIsDark = !isDark;
-        playToggle(nextIsDark);
-        setTheme(nextIsDark ? "dark" : "light");
+        handleThemeToggle();
       } else if (key === "s") {
         toggleSound();
       }
     };
     window.addEventListener("keydown", onKeyDown);
     return () => window.removeEventListener("keydown", onKeyDown);
-  }, [isDark, playToggle, setTheme, toggleSound]);
+  }, [handleThemeToggle, toggleSound]);
 
   const navItems = [
     { label: "About", href: "/", active: isAboutActive, external: false },
@@ -86,15 +110,46 @@ export function SiteHeader() {
     },
   ];
 
-  const handleThemeToggle = () => {
-    const nextIsDark = !isDark;
-    playToggle(nextIsDark);
-    setTheme(nextIsDark ? "dark" : "light");
+  const handleBgToggle = () => {
+    const next = toggleBgVisible();
+    playToggle(next);
   };
+
+  const renderBgToggle = (placementClass: string) => (
+    <button
+      type="button"
+      onClick={handleBgToggle}
+      aria-label={bgVisible ? "Hide background art" : "Show background art"}
+      title={bgVisible ? "Hide background art" : "Show background art"}
+      className={`${placementClass} rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95`}
+    >
+      <AnimatePresence mode="wait" initial={false}>
+        <motion.span
+          key={bgVisible ? "bg-on" : "bg-off"}
+          initial={{ opacity: 0, scale: 0.75 }}
+          animate={{ opacity: 1, scale: 1 }}
+          exit={{ opacity: 0, scale: 0.75 }}
+          transition={{ duration: 0.16 }}
+          className="flex items-center justify-center"
+        >
+          {bgVisible ? (
+            <ImageIcon className="w-3.5 h-3.5" />
+          ) : (
+            <ImageOff className="w-3.5 h-3.5 opacity-60" />
+          )}
+        </motion.span>
+      </AnimatePresence>
+    </button>
+  );
 
   return (
     <header className="sticky top-0 z-50 -mx-2 sm:-mx-4 px-2 sm:px-4 pointer-events-none">
       <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:justify-center gap-1">
+        {/* Desktop-only top-left background toggle matching right-side icon chips */}
+        {renderBgToggle(
+          "hidden sm:flex sm:absolute sm:left-6 z-10 pointer-events-auto w-8 h-8"
+        )}
+
         {/* Feathered frosted glass scrim inside rails; deepens blur while keeping true frosted translucency on scroll */}
         <div
           aria-hidden="true"
@@ -162,26 +217,7 @@ export function SiteHeader() {
 
         <div className="relative sm:absolute z-10 sm:right-6 pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
           {/* Mobile-only background character toggle */}
-          <button
-            type="button"
-            onClick={() => {
-              const next = toggleBgVisible();
-              playToggle(next);
-            }}
-            aria-label={
-              bgVisible ? "Hide background art" : "Show background art"
-            }
-            title={
-              bgVisible ? "Hide background art" : "Show background art"
-            }
-            className="flex sm:hidden w-7 h-7 rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            {bgVisible ? (
-              <ImageIcon className="w-3.5 h-3.5" />
-            ) : (
-              <ImageOff className="w-3.5 h-3.5 opacity-60" />
-            )}
-          </button>
+          {renderBgToggle("flex sm:hidden w-7 h-7")}
 
           <button
             type="button"

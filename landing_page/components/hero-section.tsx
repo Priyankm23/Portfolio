@@ -5,6 +5,7 @@ import { ArrowUpRight, Github, Linkedin, Mail } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { PROFILE } from "@/data/portfolio";
 import { useSound } from "@/components/sound-provider";
+import { VisitorCounter } from "@/components/visitor-counter";
 
 const DESIGNATIONS = ["Backend Developer", "Open Source Contributor"];
 
@@ -72,9 +73,12 @@ export function HeroSection() {
         </div>
 
         <div className="min-w-0">
-          <h1 className="display text-[var(--heading)]">
-            {PROFILE.name}
-          </h1>
+          <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+            <h1 className="display text-[var(--heading)]">
+              {PROFILE.name}
+            </h1>
+            <VisitorCounter />
+          </div>
 
           {/* Animated Designation Cycler: Backend Developer / Open Source Contributor */}
           <div className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15px] leading-[1.4] relative h-[20px] sm:h-[21px] overflow-hidden">

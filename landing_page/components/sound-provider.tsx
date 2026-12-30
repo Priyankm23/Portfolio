@@ -30,6 +30,18 @@ export function useSound() {
   return useContext(SoundContext);
 }
 
+export function triggerHaptic(durationMs = 20) {
+  if (typeof window === "undefined" || typeof navigator === "undefined") return;
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (typeof navigator.vibrate === "function") {
+      navigator.vibrate(durationMs);
+    }
+  } catch {
+    // Ignore unsupported vibration calls
+  }
+}
+
 /** Synthesize crisp, zero-latency tactile switch micro-sounds via Web Audio API. */
 export function SoundProvider({ children }: { children: React.ReactNode }) {
   const [enabled, setEnabled] = useState(true);
@@ -199,12 +211,14 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   );
 
   const playClick = useCallback(() => {
+    triggerHaptic(18);
     if (!enabled) return;
     playTone(420, 145, 0.036, 0.18, 1700, 0.22);
   }, [enabled, playTone]);
 
   const playToggle = useCallback(
     (on = true) => {
+      triggerHaptic(30);
       if (!enabled) return;
       if (on) {
         playTone(500, 820, 0.048, 0.19, 2100, 0.2);
@@ -216,6 +230,7 @@ export function SoundProvider({ children }: { children: React.ReactNode }) {
   );
 
   const toggleSound = useCallback(() => {
+    triggerHaptic(30);
     setEnabled((prev) => {
       const next = !prev;
       try {

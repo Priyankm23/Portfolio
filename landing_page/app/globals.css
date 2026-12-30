@@ -247,3 +247,40 @@ body {
 ::-webkit-scrollbar-thumb:hover {
   background: var(--subtle);
 }
+
+/* Vertical top-to-bottom theme curtain transition via View Transitions API */
+::view-transition-group(root) {
+  animation-timing-function: cubic-bezier(0.85, 0, 0.15, 1);
+}
+
+::view-transition-old(root) {
+  z-index: -1;
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 1;
+  mix-blend-mode: normal;
+  backface-visibility: hidden;
+  contain: paint;
+  will-change: clip-path;
+  clip-path: inset(0 0 100% 0);
+  animation: vt-theme-wipe 0.65s cubic-bezier(0.85, 0, 0.15, 1) forwards;
+}
+
+@keyframes vt-theme-wipe {
+  0% {
+    clip-path: inset(0 0 100% 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-new(root) {
+    animation: none;
+    clip-path: none;
+  }
+}

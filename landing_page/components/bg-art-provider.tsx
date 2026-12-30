@@ -62,8 +62,8 @@ export function BackgroundBustLayer() {
   return (
     <div
       aria-hidden="true"
-      className={`fixed top-0 left-0 right-0 h-[100lvh] z-0 pointer-events-none select-none overflow-hidden [transform:translateZ(0)] ${
-        bgVisible ? "" : "hidden sm:block"
+      className={`fixed top-0 left-0 right-0 h-[100lvh] z-0 pointer-events-none select-none overflow-hidden [transform:translateZ(0)] transition-opacity duration-300 ${
+        bgVisible ? "opacity-100" : "opacity-0"
       }`}
     >
       <img
