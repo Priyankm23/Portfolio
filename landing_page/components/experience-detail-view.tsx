@@ -7,6 +7,7 @@ import {
   HatchDivider,
   RailCrosshairs,
   RailSection,
+  TechStackInline,
 } from "@/components/rail-primitives";
 import { RevealSection } from "@/components/reveal-section";
 import { useSound } from "@/components/sound-provider";
@@ -165,9 +166,7 @@ export function ExperienceDetailView({
               <h2 className="text-[15px] sm:text-[16.5px] font-semibold text-[var(--heading)]">
                 Tech stack
               </h2>
-              <p className="mt-2 sm:mt-2.5 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
-                {exp.stack.join(" / ")}
-              </p>
+              <TechStackInline items={exp.stack} />
             </section>
           </RevealSection>
         )}

@@ -51,3 +51,21 @@ export function RailCrosshairs({
     </>
   );
 }
+
+/** Renders inline tech stack items separated by generously spaced muted slashes. */
+export function TechStackInline({ items }: { items: string[] }) {
+  return (
+    <div className="mt-2 sm:mt-2.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[13px] sm:text-[14px] leading-[20px] sm:leading-[22px] text-[var(--muted)]">
+      {items.map((tech, idx) => (
+        <span key={tech} className="inline-flex items-center gap-2.5">
+          <span>{tech}</span>
+          {idx < items.length - 1 && (
+            <span aria-hidden="true" className="text-[var(--subtle)]/65">
+              /
+            </span>
+          )}
+        </span>
+      ))}
+    </div>
+  );
+}
