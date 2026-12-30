@@ -251,7 +251,7 @@ export default function ContributionsPage() {
         aria-hidden="true"
       />
 
-      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-4 pb-5 sm:pt-6 sm:pb-7">
+      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-6 pb-7 sm:pt-6 sm:pb-7">
         <RailCrosshairs position="top" />
         <h1 className="font-pixel text-[19px] sm:text-[26px] leading-tight text-[var(--ink)] inline-flex flex-wrap items-baseline gap-x-2">
           <span>Open Source</span>
@@ -287,7 +287,7 @@ export default function ContributionsPage() {
       <HatchDivider />
 
       {/* GitHub Contribution Heatmap */}
-      <RailSection className="px-4 sm:px-5 py-4 sm:py-6">
+      <RailSection className="px-4 sm:px-5 py-6">
         <div className="flex items-baseline justify-between gap-3 mb-3">
           <h2 className="text-[13.5px] sm:text-[15.5px] font-semibold text-[var(--heading)]">
             GitHub Activity
@@ -326,7 +326,7 @@ export default function ContributionsPage() {
       <HatchDivider />
 
       {/* Filter Bar + PR List */}
-      <RailSection className="px-4 sm:px-5 py-4 sm:py-6">
+      <RailSection className="px-4 sm:px-5 py-6">
         <div className="flex flex-wrap items-center justify-between gap-3 pb-2.5 border-b border-[var(--edge)]">
           <div className="flex flex-wrap items-center gap-3.5 sm:gap-5">
             {FILTERS.map((tab) => {
@@ -383,11 +383,17 @@ export default function ContributionsPage() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => playClick()}
-                  className="group grid grid-cols-1 sm:grid-cols-[112px_1fr_auto] items-baseline gap-1 sm:gap-4 py-2.5 sm:py-3.5 hover:bg-[var(--card)] -mx-2 px-2 rounded-lg transition-colors duration-200"
+                  className="group grid grid-cols-1 sm:grid-cols-[112px_1fr_auto] items-baseline gap-1.5 sm:gap-4 py-3 sm:py-3.5 hover:bg-[var(--card)] -mx-2 px-2 rounded-lg transition-colors duration-200"
                 >
-                  <div className="flex items-center gap-2 sm:flex-col sm:items-start sm:gap-0.5">
+                  <div className="flex items-center gap-1.5 sm:flex-col sm:items-start sm:gap-0.5">
                     <span className="text-[11.5px] sm:text-[13px] text-[var(--muted)]">
                       {pr.date}
+                    </span>
+                    <span
+                      aria-hidden="true"
+                      className="sm:hidden text-[11px] text-[var(--subtle)]"
+                    >
+                      ·
                     </span>
                     <span className="text-[11px] sm:text-[11.5px] text-[var(--subtle)]">
                       {pr.platform}
@@ -398,21 +404,26 @@ export default function ContributionsPage() {
                     <p className="text-[12.5px] sm:text-[14px] font-medium leading-[18.5px] sm:leading-[20.5px] text-[var(--ink)] group-hover:text-[var(--accent)] transition-colors">
                       {pr.title}
                     </p>
-                    <span className="text-[11px] sm:text-[11.5px] text-[var(--subtle)] mt-0.5 inline-block">
+                    <span className="hidden sm:inline-block text-[11.5px] text-[var(--subtle)] mt-0.5">
                       {pr.repo} {pr.ref}
                     </span>
                   </div>
 
-                  <div className="flex items-center gap-2 shrink-0 pt-1 sm:pt-0">
-                    <span
-                      className={`inline-flex items-center gap-1 text-[11px] sm:text-[11.5px] font-medium px-2 py-0.5 rounded-full ${statusPillClass(
-                        pr
-                      )}`}
-                    >
-                      <StatusIcon status={pr.status} />
-                      {pr.status}
+                  <div className="flex items-center justify-between sm:justify-end gap-3 pt-0.5 sm:pt-0 min-w-0">
+                    <span className="sm:hidden text-[11px] text-[var(--subtle)] truncate">
+                      {pr.repo} {pr.ref}
                     </span>
-                    <ArrowUpRight className="w-3.5 h-3.5 text-[var(--subtle)] group-hover:text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    <div className="flex items-center gap-2 shrink-0">
+                      <span
+                        className={`inline-flex items-center gap-1 text-[11px] sm:text-[11.5px] font-medium px-2 py-0.5 rounded-full ${statusPillClass(
+                          pr
+                        )}`}
+                      >
+                        <StatusIcon status={pr.status} />
+                        {pr.status}
+                      </span>
+                      <ArrowUpRight className="w-3.5 h-3.5 text-[var(--subtle)] group-hover:text-[var(--accent)] transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+                    </div>
                   </div>
                 </a>
               </motion.li>

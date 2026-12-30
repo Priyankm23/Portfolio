@@ -67,7 +67,7 @@ export function ExperienceDetailView({
         aria-hidden="true"
       />
 
-      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-5 pb-6 sm:pt-6 sm:pb-8">
+      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-6 pb-7 sm:pt-6 sm:pb-8">
         <RailCrosshairs position="top" />
         <Link
           href="/#experience"
@@ -137,7 +137,7 @@ export function ExperienceDetailView({
 
       <HatchDivider />
 
-      <RailSection className="px-4 sm:px-5 py-5 sm:py-8 space-y-6 sm:space-y-7">
+      <RailSection className="px-4 sm:px-5 py-7 sm:py-8 space-y-7">
         {/* Highlights with clean grey bullets */}
         <RevealSection>
           <section>

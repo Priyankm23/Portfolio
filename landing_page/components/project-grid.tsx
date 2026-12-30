@@ -14,7 +14,7 @@ export function ProjectGrid({
   const { playClick } = useSound();
 
   return (
-    <div className="space-y-1.5 sm:space-y-2">
+    <div className="space-y-2.5 sm:space-y-2">
       {projects.map((project, idx) => (
         <motion.article
           key={project.slug}

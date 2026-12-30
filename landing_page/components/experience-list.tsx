@@ -9,7 +9,7 @@ export function ExperienceList() {
   const { playClick } = useSound();
 
   return (
-    <div className="space-y-1 sm:space-y-1.5">
+    <div className="space-y-2 sm:space-y-1.5">
       {EXPERIENCE.map((exp) => (
         <Link
           key={exp.id}

@@ -58,12 +58,12 @@ export function HeroSection() {
 
   return (
     <div className="min-w-0">
-      {/* Top Hero Row: Compact Square Portrait (left) + Name, Animated Role, Overview & Links (right) */}
+      {/* Top Hero Row: Portrait + Name/Role beside it on mobile; spans left rail column on desktop */}
       <div
-        className="rise flex flex-col sm:flex-row sm:items-start gap-3.5 sm:gap-5"
+        className="rise grid grid-cols-[auto_1fr] items-center sm:items-start gap-x-3.5 gap-y-3.5 sm:gap-x-5 sm:gap-y-2.5"
         style={{ "--d": "0s" } as React.CSSProperties}
       >
-        <div className="group w-16 h-16 sm:w-[96px] sm:h-[96px] rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shrink-0">
+        <div className="group w-[76px] h-[76px] sm:w-[96px] sm:h-[96px] sm:row-span-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shrink-0">
           <img
             src="/portrait.jpg"
             alt={PROFILE.name}
@@ -71,7 +71,7 @@ export function HeroSection() {
           />
         </div>
 
-        <div className="min-w-0 flex-1">
+        <div className="min-w-0">
           <h1 className="display text-[var(--heading)]">
             {PROFILE.name}
           </h1>
@@ -91,14 +91,16 @@ export function HeroSection() {
               </motion.span>
             </AnimatePresence>
           </div>
+        </div>
 
+        <div className="col-span-2 sm:col-span-1 sm:col-start-2 min-w-0">
           {/* Concise overview */}
-          <p className="mt-2 sm:mt-2.5 text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21px] text-[var(--muted)]">
+          <p className="text-[12.5px] sm:text-[14px] leading-[19px] sm:leading-[21px] text-[var(--muted)]">
             Engineering thoughtful software, turning complex problems into reliable products, and contributing to open-source tools people use every day.
           </p>
 
           {/* Inline Social Links */}
-          <div className="mt-2.5 sm:mt-3 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1.5">
+          <div className="mt-3 flex flex-wrap items-center gap-x-3.5 sm:gap-x-5 gap-y-1.5">
             {heroLinks.map((item) => (
               <a
                 key={item.label}

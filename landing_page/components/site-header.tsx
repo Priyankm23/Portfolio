@@ -85,20 +85,19 @@ export function SiteHeader() {
 
   return (
     <header className="sticky top-0 z-50 -mx-2 sm:-mx-4 px-2 sm:px-4 pointer-events-none">
-      {/* Feathered frosted glass scrim adapting automatically to dark/light */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 backdrop-blur-[6px] [mask-image:linear-gradient(to_bottom,black_78%,transparent_100%)]"
-        style={{
-          background:
-            "linear-gradient(to bottom, var(--header-from), var(--header-mid), transparent)",
-        }}
-      />
-
-      <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2.5 sm:px-5 pt-2.5 pb-3 sm:pt-3 sm:pb-3.5 flex items-center justify-between sm:justify-center gap-1">
+      <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2.5 sm:px-5 pt-5 pb-2 sm:pt-5 sm:pb-2.5 flex items-center justify-between sm:justify-center gap-1">
+        {/* Feathered frosted glass scrim inside rails blending softly over artwork */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 -bottom-3 backdrop-blur-[10px] [mask-image:linear-gradient(to_bottom,black_0%,rgba(0,0,0,0.8)_45%,transparent_100%)]"
+          style={{
+            background:
+              "linear-gradient(to bottom, var(--header-from) 0%, var(--header-mid) 52%, transparent 100%)",
+          }}
+        />
         <nav
           aria-label="Primary navigation"
-          className="pointer-events-auto flex items-center gap-1 sm:gap-5"
+          className="relative z-10 pointer-events-auto flex items-center gap-1 sm:gap-5"
         >
           {navItems.map((item) => {
             const cls = `relative px-1.5 sm:px-2.5 py-1 text-[11.5px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200 ${
@@ -147,7 +146,7 @@ export function SiteHeader() {
           })}
         </nav>
 
-        <div className="pointer-events-auto flex items-center gap-1.5 sm:absolute sm:right-6 shrink-0">
+        <div className="relative sm:absolute z-10 sm:right-6 pointer-events-auto flex items-center gap-1.5 shrink-0">
           <button
             type="button"
             onClick={toggleSound}

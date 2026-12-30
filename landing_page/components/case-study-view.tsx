@@ -26,7 +26,7 @@ export function CaseStudyView({
         aria-hidden="true"
       />
 
-      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-5 pb-8 sm:pt-6 sm:pb-10">
+      <RailSection className="relative screen-line-before px-4 sm:px-5 pt-6 pb-9 sm:pt-6 sm:pb-10">
         <RailCrosshairs position="top" />
         <Link
           href="/projects"
@@ -89,7 +89,7 @@ export function CaseStudyView({
           </a>
         </div>
       {/* Single-column case study flow (no lines between sections) */}
-      <div className="mt-7 sm:mt-9 space-y-6 sm:space-y-8">
+      <div className="mt-8 sm:mt-9 space-y-7 sm:space-y-8">
         {/* Overview */}
         <section>
           <h2 className="text-[14px] sm:text-[16.5px] font-semibold text-[var(--heading)]">

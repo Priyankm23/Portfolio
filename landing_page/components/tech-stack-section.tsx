@@ -31,7 +31,7 @@ function BrandMark({ slug }: { slug?: string }) {
 
 export function TechStackSection() {
   return (
-    <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-7 sm:gap-8 pt-2">
+    <div className="grid grid-cols-2 sm:grid-cols-3 gap-x-5 gap-y-8 sm:gap-8 pt-2">
       {TECH_STACK.map((group, idx) => {
         const isLastOnMobile = idx === TECH_STACK.length - 1;
         return (
