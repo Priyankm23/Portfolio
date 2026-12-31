@@ -84,9 +84,7 @@ export function ExperienceDetailView({
             {exp.domain}
           </span>
           <span className="text-[var(--subtle)]">·</span>
-          <span>{exp.dates}</span>
-          <span className="text-[var(--subtle)]">·</span>
-          <span>{exp.location}</span>
+          <span className="font-medium text-[var(--ink)]">{exp.dates}</span>
         </div>
 
         <div className="mt-3.5 sm:mt-4 flex items-start gap-3.5 sm:gap-4">
@@ -107,8 +105,8 @@ export function ExperienceDetailView({
             <h1 className="font-pixel text-[19.5px] sm:text-[26px] leading-tight text-[var(--heading)]">
               {exp.role}
             </h1>
-            <p className="mt-0.5 text-[13.5px] sm:text-[14px] font-medium text-[var(--accent)]">
-              {exp.company}
+            <p className="mt-0.5 text-[13.5px] sm:text-[14px] font-medium text-[var(--accent)] leading-snug">
+              {exp.company} - {exp.location}
             </p>
           </div>
         </div>

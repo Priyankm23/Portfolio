@@ -61,7 +61,7 @@ export function HeroSection() {
     <div className="min-w-0">
       {/* Top Hero Row: Portrait + Name/Role beside it on mobile; spans left rail column on desktop */}
       <div
-        className="rise grid grid-cols-[auto_1fr] items-center sm:items-start gap-x-3.5 gap-y-3.5 sm:gap-x-5 sm:gap-y-2.5"
+        className="rise grid grid-cols-[auto_1fr] sm:grid-rows-[auto_1fr] items-center sm:items-start gap-x-3.5 gap-y-3.5 sm:gap-x-5 sm:gap-y-1.5"
         style={{ "--d": "0s" } as React.CSSProperties}
       >
         <div className="group w-[76px] h-[76px] sm:w-[96px] sm:h-[96px] sm:row-span-2 rounded-2xl border border-[var(--border)] bg-[var(--card)] overflow-hidden shrink-0">
@@ -81,7 +81,7 @@ export function HeroSection() {
           </div>
 
           {/* Animated Designation Cycler: Backend Developer / Open Source Contributor */}
-          <div className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15px] leading-[1.4] relative h-[20px] sm:h-[21px] overflow-hidden">
+          <div className="mt-1 sm:mt-1.5 text-[13.5px] sm:text-[15px] leading-[1.3] relative h-[19px] sm:h-[20px] overflow-hidden">
             <AnimatePresence mode="wait" initial={false}>
               <motion.span
                 key={currentRole}

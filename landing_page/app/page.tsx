@@ -36,7 +36,7 @@ export default function HomePage() {
           </h2>
 
           <p className="mt-3 text-[13px] sm:text-[14px] leading-[20.5px] sm:leading-[22px] text-[var(--muted)]">
-            4th-year B.Tech IT student working on getting architecture decisions and system design right. With AI generating code faster than anyone can type, I care less about memorizing syntax and more about understanding why a system is built the way it is—finding bottlenecks, testing under load, and refining earlier work as my thinking sharpens. Everything here is a snapshot of what I was trying to figure out at the time—still learning, still building.
+            Final-year B.Tech IT student working on getting architecture decisions and system design right. With AI generating code faster than anyone can type, I care less about memorizing syntax and more about understanding why a system is built the way it is—finding bottlenecks, testing under load, and refining earlier work as my thinking sharpens. Everything here is a snapshot of what I was trying to figure out at the time—still learning, still building.
           </p>
         </RevealSection>
       </RailSection>

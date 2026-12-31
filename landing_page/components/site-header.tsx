@@ -4,19 +4,25 @@ import { useCallback, useEffect, useState } from "react";
 import { flushSync } from "react-dom";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Image as ImageIcon, ImageOff, Moon, Sun, Volume2, VolumeX } from "lucide-react";
+import { FileText, Moon, Sun } from "lucide-react";
 import { AnimatePresence, motion } from "motion/react";
 import { useTheme } from "next-themes";
 import { PROFILE } from "@/data/portfolio";
 import { useSound } from "@/components/sound-provider";
-import { useBgArt } from "@/components/bg-art-provider";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
+
+const ICON_BTN_CLS =
+  "w-7 h-7 sm:w-8 sm:h-8 rounded-lg text-[var(--muted)] hover:text-[var(--heading)] hover:bg-[var(--card)]/70 flex items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95";
 
 export function SiteHeader() {
   const pathname = usePathname();
   const { resolvedTheme, setTheme } = useTheme();
-  const { enabled: soundEnabled, toggleSound, playClick, playToggle } =
-    useSound();
-  const { bgVisible, toggleBgVisible } = useBgArt();
+  const { toggleSound, playClick, playToggle } = useSound();
   const [mounted, setMounted] = useState(false);
   const [scrolled, setScrolled] = useState(false);
 
@@ -37,6 +43,7 @@ export function SiteHeader() {
     pathname?.startsWith("/projects/") ||
     pathname?.startsWith("/work/");
   const isContribActive = pathname === "/contributions";
+  const isContactActive = pathname === "/contact";
   const isDark = !mounted || resolvedTheme === "dark";
 
   const handleThemeToggle = useCallback(() => {
@@ -89,68 +96,20 @@ export function SiteHeader() {
   }, [handleThemeToggle, toggleSound]);
 
   const navItems = [
-    { label: "About", href: "/", active: isAboutActive, external: false },
-    {
-      label: "Projects",
-      href: "/projects",
-      active: isProjectsActive,
-      external: false,
-    },
+    { label: "About", href: "/", active: isAboutActive },
+    { label: "Projects", href: "/projects", active: isProjectsActive },
     {
       label: "Contributions",
       href: "/contributions",
       active: isContribActive,
-      external: false,
     },
-    {
-      label: "Resume",
-      href: PROFILE.links.resume,
-      active: false,
-      external: true,
-    },
+    { label: "Contact", href: "/contact", active: isContactActive },
   ];
-
-  const handleBgToggle = () => {
-    const next = toggleBgVisible();
-    playToggle(next);
-  };
-
-  const renderBgToggle = (placementClass: string) => (
-    <button
-      type="button"
-      onClick={handleBgToggle}
-      aria-label={bgVisible ? "Hide background art" : "Show background art"}
-      title={bgVisible ? "Hide background art" : "Show background art"}
-      className={`${placementClass} rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95`}
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={bgVisible ? "bg-on" : "bg-off"}
-          initial={{ opacity: 0, scale: 0.75 }}
-          animate={{ opacity: 1, scale: 1 }}
-          exit={{ opacity: 0, scale: 0.75 }}
-          transition={{ duration: 0.16 }}
-          className="flex items-center justify-center"
-        >
-          {bgVisible ? (
-            <ImageIcon className="w-3.5 h-3.5" />
-          ) : (
-            <ImageOff className="w-3.5 h-3.5 opacity-60" />
-          )}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  );
 
   return (
     <header className="sticky top-0 z-50 -mx-2 sm:-mx-4 px-2 sm:px-4 pointer-events-none">
       <div className="relative z-10 mx-auto max-w-[840px] border-x border-[var(--edge)] px-2 sm:px-5 py-3 sm:py-3.5 flex items-center justify-between sm:justify-center gap-1">
-        {/* Desktop-only top-left background toggle matching right-side icon chips */}
-        {renderBgToggle(
-          "hidden sm:flex sm:absolute sm:left-6 z-10 pointer-events-auto w-8 h-8"
-        )}
-
-        {/* Feathered frosted glass scrim inside rails; deepens blur while keeping true frosted translucency on scroll */}
+        {/* Feathered frosted glass scrim inside rails */}
         <div
           aria-hidden="true"
           className={`pointer-events-none absolute inset-x-0 top-0 transition-all duration-200 ${
@@ -164,119 +123,91 @@ export function SiteHeader() {
               : "linear-gradient(to bottom, var(--header-from) 0%, var(--header-mid) 50%, transparent 100%)",
           }}
         />
+
         <nav
           aria-label="Primary navigation"
           className="relative z-10 pointer-events-auto flex items-center gap-0.5 sm:gap-5"
         >
-          {navItems.map((item) => {
-            const cls = `relative px-1.5 sm:px-2.5 py-1 text-[12px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200 ${
-              item.active
-                ? "text-[var(--heading)]"
-                : "text-[var(--muted)] hover:text-[var(--heading)]"
-            }`;
+          {navItems.map((item) => (
+            <Link
+              key={item.label}
+              href={item.href}
+              onClick={() => playClick()}
+              className={`relative px-1.5 sm:px-2.5 py-1 text-[11.5px] sm:text-[13.5px] font-medium whitespace-nowrap transition-colors duration-200 ${
+                item.active
+                  ? "text-[var(--heading)]"
+                  : "text-[var(--muted)] hover:text-[var(--heading)]"
+              }`}
+            >
+              <span>{item.label}</span>
+              {item.active && (
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-x-1 sm:inset-x-1.5 bottom-0 h-[2.5px] rounded-full bg-[var(--accent)]"
+                />
+              )}
+            </Link>
+          ))}
+        </nav>
 
-            const inner = (
-              <>
-                <span>{item.label}</span>
-                {item.active && (
-                  <span
-                    aria-hidden="true"
-                    className="absolute inset-x-1 sm:inset-x-1.5 bottom-0 h-[2.5px] rounded-full bg-[var(--accent)]"
-                  />
-                )}
-              </>
-            );
-
-            if (item.external) {
-              return (
+        {/* Bare right-aligned utility icons (Resume, Theme) */}
+        <TooltipProvider delayDuration={180}>
+          <div className="relative sm:absolute z-10 sm:right-5 pointer-events-auto flex items-center gap-0.5 sm:gap-1 shrink-0">
+            <Tooltip>
+              <TooltipTrigger asChild>
                 <a
-                  key={item.label}
-                  href={item.href}
+                  href={PROFILE.links.resume}
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => playClick()}
-                  className={cls}
+                  aria-label="Resume"
+                  className={ICON_BTN_CLS}
                 >
-                  {inner}
+                  <FileText className="w-[16px] h-[16px]" />
                 </a>
-              );
-            }
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <span>Resume</span>
+              </TooltipContent>
+            </Tooltip>
 
-            return (
-              <Link
-                key={item.label}
-                href={item.href}
-                onClick={() => playClick()}
-                className={cls}
-              >
-                {inner}
-              </Link>
-            );
-          })}
-        </nav>
-
-        <div className="relative sm:absolute z-10 sm:right-6 pointer-events-auto flex items-center gap-1 sm:gap-1.5 shrink-0">
-          {/* Mobile-only background character toggle */}
-          {renderBgToggle("flex sm:hidden w-7 h-7")}
-
-          <button
-            type="button"
-            onClick={toggleSound}
-            aria-label={soundEnabled ? "Mute UI sounds" : "Enable UI sounds"}
-            title={
-              soundEnabled
-                ? "Mute UI sounds (S)"
-                : "Enable UI sounds (S)"
-            }
-            className="hidden sm:flex w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={soundEnabled ? "sound-on" : "sound-off"}
-                initial={{ opacity: 0, scale: 0.75 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.75 }}
-                transition={{ duration: 0.16 }}
-                className="flex items-center justify-center"
-              >
-                {soundEnabled ? (
-                  <Volume2 className="w-3.5 h-3.5" />
-                ) : (
-                  <VolumeX className="w-3.5 h-3.5 opacity-60" />
-                )}
-              </motion.span>
-            </AnimatePresence>
-          </button>
-
-          <button
-            type="button"
-            onClick={handleThemeToggle}
-            aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
-            title={
-              isDark
-                ? "Switch to light mode (D)"
-                : "Switch to dark mode (D)"
-            }
-            className="w-7 h-7 sm:w-8 sm:h-8 rounded-full border border-[var(--border)] bg-[var(--chip-bg)] hover:bg-[var(--chip-hover)] hover:border-[var(--chip-hover-border)] text-[var(--muted)] hover:text-[var(--heading)] flex items-center justify-center transition-colors duration-200 cursor-pointer active:scale-95"
-          >
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.span
-                key={isDark ? "dark-icon" : "light-icon"}
-                initial={{ opacity: 0, rotate: -45, scale: 0.75 }}
-                animate={{ opacity: 1, rotate: 0, scale: 1 }}
-                exit={{ opacity: 0, rotate: 45, scale: 0.75 }}
-                transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
-                className="flex items-center justify-center"
-              >
-                {isDark ? (
-                  <Sun className="w-3.5 h-3.5" />
-                ) : (
-                  <Moon className="w-3.5 h-3.5" />
-                )}
-              </motion.span>
-            </AnimatePresence>
-          </button>
-        </div>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <button
+                  type="button"
+                  onClick={handleThemeToggle}
+                  aria-label={
+                    isDark ? "Switch to light mode" : "Switch to dark mode"
+                  }
+                  className={ICON_BTN_CLS}
+                >
+                  <AnimatePresence mode="wait" initial={false}>
+                    <motion.span
+                      key={isDark ? "dark-icon" : "light-icon"}
+                      initial={{ opacity: 0, rotate: -45, scale: 0.75 }}
+                      animate={{ opacity: 1, rotate: 0, scale: 1 }}
+                      exit={{ opacity: 0, rotate: 45, scale: 0.75 }}
+                      transition={{ duration: 0.2, ease: [0.22, 1, 0.36, 1] }}
+                      className="flex items-center justify-center"
+                    >
+                      {isDark ? (
+                        <Sun className="w-[16px] h-[16px]" />
+                      ) : (
+                        <Moon className="w-[16px] h-[16px]" />
+                      )}
+                    </motion.span>
+                  </AnimatePresence>
+                </button>
+              </TooltipTrigger>
+              <TooltipContent side="bottom">
+                <span>Toggle Mode</span>
+                <kbd className="rounded border border-current/20 bg-current/12 px-1.5 py-0.5 text-[10.5px] font-medium leading-none">
+                  D
+                </kbd>
+              </TooltipContent>
+            </Tooltip>
+          </div>
+        </TooltipProvider>
       </div>
     </header>
   );

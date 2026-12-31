@@ -68,7 +68,7 @@ export const PROFILE = {
   headline: "Backend engineer crafting reliable systems.",
   intro:
     "Engineering high-throughput APIs, distributed architectures, and low-latency database layers, alongside upstream open-source contributions to KDE and GNOME.",
-  currentRole: "Python Intern · Mobility · Amnex Infotechnologies Pvt. Ltd.",
+  currentRole: "Python Intern · Mobility · Amnex Infotechnologies",
   location: "Surat, IN",
   email: "priyankmoradiya41@gmail.com",
   githubUsername: "Priyankm23",
@@ -87,7 +87,7 @@ export const PROFILE = {
 export const EXPERIENCE: ExperienceItem[] = [
   {
     id: "amnex",
-    company: "Amnex Infotechnologies Pvt. Ltd.",
+    company: "Amnex Infotechnologies",
     logoInitials: "AX",
     logoUrl: "/amnex-logo.png",
     domain: "Smart Cities & Mobility",

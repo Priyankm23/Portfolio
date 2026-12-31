@@ -44,7 +44,7 @@ export function CaseStudyView({
             {project.domain}
           </span>
           <span className="text-[var(--subtle)]">·</span>
-          <span>{project.dates}</span>
+          <span className="font-medium text-[var(--ink)]">{project.dates}</span>
         </div>
 
         {/* Title & tagline */}
