@@ -139,9 +139,9 @@ function buildEmailHtml(payload: {
     ? `background-color:#0f0f12;background-image:url('${safeBgUrl}');background-position:right top;background-repeat:no-repeat;background-size:640px auto;`
     : "background-color:#0f0f12;";
 
-  const footerMeta = safeLocation
-    ? `Sent by <span style="color:#acacb6;">${safeName}</span> &middot; ${safeLocation}`
-    : `Sent by <span style="color:#acacb6;">${safeName}</span>`;
+  const locationCell = safeLocation
+    ? `<td align="right" style="font-size:11.5px;color:#acacb6;white-space:nowrap;">${safeLocation}</td>`
+    : "";
 
   return `<!DOCTYPE html>
 <html lang="en">
@@ -194,8 +194,15 @@ function buildEmailHtml(payload: {
 
                   <!-- Bottom Rail Footer -->
                   <tr>
-                    <td style="padding:12px 24px;border-top:1px solid #24242d;background-color:rgba(15,15,18,0.65);font-size:11.5px;color:#7c7c88;">
-                      ${footerMeta}
+                    <td style="padding:12px 24px;border-top:1px solid #24242d;background-color:rgba(15,15,18,0.65);">
+                      <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;">
+                        <tr>
+                          <td style="font-size:11.5px;color:#7c7c88;">
+                            Sent by <span style="color:#acacb6;">${safeName}</span>
+                          </td>
+                          ${locationCell}
+                        </tr>
+                      </table>
                     </td>
                   </tr>
                 </table>
